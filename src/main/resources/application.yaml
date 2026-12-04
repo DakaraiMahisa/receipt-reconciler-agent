@@ -1,0 +1,51 @@
+spring:
+  application:
+    name: receipt-reconciler
+
+  datasource:
+    url: jdbc:postgresql://localhost:5433/reconciler
+    username: reconciler_user
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 5000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        temperature: 0.1
+        model: llama3.2
+    google:
+      genai:
+        api-key: ${GEMINI_API_KEY}
+        chat:
+          model: ${GEMINI_CHAT_MODEL:gemini-3.6-flash}
+
+app:
+  receipts:
+    storage-dir: ${RECEIPT_STORAGE_DIR:C:/receipt-sandbox/incoming}
+  agent:
+    max-steps: 6
+
+
+logging:
+  level:
+    root: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "${CONSOLE_LOG_PATTERN:%green(%d{HH:mm:ss.SSS}) %blue(%-5level) %red([%thread]) %yellow(%logger{15}) - %cyan(%msg%n)}"
