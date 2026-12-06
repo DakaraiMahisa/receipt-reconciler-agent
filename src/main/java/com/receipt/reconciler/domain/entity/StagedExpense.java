@@ -28,8 +28,8 @@ public class StagedExpense {
     @Id
     private UUID id;
 
-    @OneToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "document_id", nullable = false, unique = true)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "document_id", nullable = false)
     private Document document;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)

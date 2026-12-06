@@ -1,7 +1,5 @@
 package com.receipt.reconciler.domain.entity;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.receipt.reconciler.domain.enums.AgentRunStatus;
 import com.receipt.reconciler.domain.enums.ModelProvider;
 import jakarta.persistence.Column;
@@ -15,11 +13,15 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+
 
 @Entity
 @Table(name = "agent_runs")
@@ -50,7 +52,7 @@ public class AgentRun {
 
     @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "tool_trace", nullable = false, columnDefinition = "JSONB")
-    private JsonNode toolTrace = JsonNodeFactory.instance.arrayNode();
+    private List<Map<String, Object>> toolTrace = new ArrayList<>();
 
     @Column(name = "prompt_tokens")
     private Integer promptTokens;
